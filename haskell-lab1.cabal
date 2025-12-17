@@ -1,0 +1,68 @@
+cabal-version: >=1.10
+name:                haskell-lab1
+version:             0.1.0.0
+build-type:          Simple
+
+---------------------------------------
+-- LIBRARY (src/)
+---------------------------------------
+library
+  hs-source-dirs: src
+  exposed-modules:
+      Database
+      Types
+      TestRunner
+  build-depends:
+      base >=4.7 && <5
+    , text
+    , time
+    , bytestring
+    , containers
+    , postgresql-simple
+  default-language: Haskell2010
+
+---------------------------------------
+-- EXECUTABLE (app/Main.hs)
+---------------------------------------
+executable haskell-lab1
+  hs-source-dirs:
+      app
+      src
+  main-is: Main.hs
+  other-modules:
+      Database
+      Types
+      TestRunner
+  build-depends:
+      base >=4.7 && <5
+    , haskell-lab1
+    , text
+    , time
+    , bytestring
+    , containers
+    , postgresql-simple
+  default-language: Haskell2010
+
+---------------------------------------
+-- TEST-SUITE (optional)
+---------------------------------------
+test-suite haskell-lab1-test
+  type: exitcode-stdio-1.0
+  hs-source-dirs:
+      test
+      src
+  main-is: Spec.hs
+  other-modules:
+      Database
+      Types
+      TestRunner
+  build-depends:
+      base >=4.7 && <5
+    , haskell-lab1
+    , hspec
+    , text
+    , time
+    , bytestring
+    , containers
+    , postgresql-simple
+  default-language: Haskell2010
